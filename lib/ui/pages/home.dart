@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../controllers/color_controller.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
   // layout hints https://medium.com/flutter-community/flutter-layout-cheat-sheet-5363348d037e
   @override
   Widget build(BuildContext context) {
+    final colorController = Get.find<ColorController>();
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -15,6 +19,7 @@ class HomePage extends StatelessWidget {
                   key: const Key('ColorButton'),
                   onPressed: () {
                     // here we create the event
+                    colorController.changeColor2();
                   },
                   child: const Text('Change color (create event)')),
             ),
@@ -24,12 +29,12 @@ class HomePage extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 // here we are listening for changes on the isRed variable that is on the
                 // state manager
-                child: Container(
+                child: Obx(() => Container(
                     key: const Key('ColorContainer'),
-                    color: Colors.blue,
+                    color: colorController.color2.value,
                     child: const Center(
                         child: Text(
-                            'This container will change color depending on the App state')))),
+                            'This container will change color depending on the App state'))))),
           )
         ],
       ),

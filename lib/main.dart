@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:loggy/loggy.dart';
+import 'package:get/get.dart';
+import 'controllers/color_controller.dart';
 
 import 'ui/pages/home.dart';
 
@@ -9,6 +11,8 @@ void main() {
       showColors: true,
     ),
   );
+
+  Get.lazyPut<ColorController>(() => ColorController());
 
   runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
